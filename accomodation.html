@@ -1,0 +1,205 @@
+ 
+<div id="navbar-container"></div>
+    
+    <!-- Load Navbar Script -->
+  <script>
+  // Load shared navbar (injects navbar.html body and executes its scripts)
+  async function includeNavbar() {
+    try {
+      const res = await fetch('navbar.html');
+      const text = await res.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(text, 'text/html');
+      document.getElementById('navbar-container').innerHTML = doc.body.innerHTML;
+
+      // Execute scripts from navbar.html and wait for external scripts to load
+      const __createdScriptPromises = [];
+      doc.querySelectorAll('script').forEach(s => {
+        const newScript = document.createElement('script');
+        if (s.src) {
+          newScript.src = s.src;
+          newScript.async = false;
+          __createdScriptPromises.push(new Promise(resolve => {
+            newScript.addEventListener('load', resolve);
+            newScript.addEventListener('error', resolve);
+            setTimeout(resolve, 2000);
+          }));
+        } else {
+          newScript.textContent = s.textContent;
+        }
+        document.body.appendChild(newScript);
+      });
+      Promise.all(__createdScriptPromises).finally(() => {});
+
+      // Ensure navbar init functions run after dynamic injection (wait for external scripts to load)
+      const __navbarScriptPromises = [];
+      doc.querySelectorAll('script').forEach((s, i) => {
+        const existing = document.querySelectorAll('script')[document.querySelectorAll('script').length - 1 - i];
+        if (existing && existing.src) {
+          __navbarScriptPromises.push(new Promise(resolve => {
+            existing.addEventListener('load', resolve);
+            existing.addEventListener('error', resolve);
+            // also resolve after 2s as a safety
+            setTimeout(resolve, 2000);
+          }));
+        }
+      });
+      Promise.all(__navbarScriptPromises).finally(() => {
+        if (typeof checkScreenSize === 'function') checkScreenSize();
+        if (typeof addDesktopHoverEffects === 'function') addDesktopHoverEffects();
+        if (typeof updateUserUI === 'function') updateUserUI();
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        if (typeof setActiveNavLink === 'function') setActiveNavLink();
+      });
+    } catch (e) {
+      console.error('Failed to load navbar:', e);
+    }
+  }
+  includeNavbar();
+</script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accommodation & Facility Management</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="canonical" href="https://www.hitaishihospitality.com/about">
+
+</head>
+
+<body style="margin:0;font-family:'Arial',sans-serif;line-height:1.6;color:#333;">
+
+
+
+
+<!-- MAIN PAGE TITLE -->
+<div style="padding:20px;text-align:center;margin-top: 100px;">
+  <h1 style="margin:0;color:#0b3c5d;">Accommodation & Facility Management</h1>
+  <p style="font-size:15px;color:#444;">Complete operational solutions for hostels and facility operations.</p>
+</div>
+
+<!-- SECTION 1: HOSTEL MANAGEMENT -->
+<div id="hostel" style="padding:20px;">
+  <h2 style="color:#0b3c5d;margin-top:0;">Hostel Management</h2>
+
+  <!-- 1. Overview -->
+  <h3 style="margin-bottom:5px;color:#333;">Overview</h3>
+  <p style="margin-top:0;color:#555;">We manage student and staff hostels with efficient check-in, housekeeping, billing, and daily operational systems.</p>
+
+  <!-- 2. Key Services -->
+  <h3 style="margin-bottom:5px;color:#333;">Key Services</h3>
+  <ul style="margin-top:0;color:#555;">
+    <li>Room allocation and front-office operations</li>
+    <li>Housekeeping and cleanliness standards</li>
+    <li>Guest support and 24/7 maintenance</li>
+    <li>Inventory and asset tracking</li>
+  </ul>
+
+  <!-- 3. Why Choose Us -->
+  <h3 style="margin-bottom:5px;color:#333;">Why Choose Us</h3>
+  <p style="margin-top:0;color:#555;">We ensure smooth operations, safety, and comfort with professional management systems.</p>
+</div>
+
+<hr style="border:0;border-top:1px solid #ddd;" NJJJXZC                    >
+
+<!-- SECTION 2: FACILITY MANAGEMENT -->
+<div id="facility" style="padding:20px;">
+  <h2 style="color:#0b3c5d;margin-top:0;">Facility Management</h2>
+
+  <!-- 1. Overview -->
+  <h3 style="margin-bottom:5px;color:#333;">Overview</h3>
+  <p style="margin-top:0;color:#555;">We provide end-to-end facility management including maintenance, security, and vendor coordination.</p>
+
+  <!-- 2. Key Services -->
+  <h3 style="margin-bottom:5px;color:#333;">Key Services</h3>
+  <ul style="margin-top:0;color:#555;">
+    <li>Preventive maintenance schedules</li>
+    <li>Vendor and SLA management</li>
+    <li>Asset and equipment tracking</li>
+    <li>Waste management and utilities monitoring</li>
+  </ul>
+
+  <!-- 3. Why Choose Us -->
+  <h3 style="margin-bottom:5px;color:#333;">Why Choose Us</h3>
+  <p style="margin-top:0;color:#555;">We streamline facility operations to reduce downtime and improve overall efficiency.</p>
+</div>
+
+<!-- Footer with Image Color Theme -->
+<footer style="background-color:#1A345E; color:#ffffff; padding:40px 20px; width:100%; box-sizing:border-box;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; margin-bottom:30px;">
+
+      <!-- Company Info -->
+      <div style="padding:15px;">
+        <h3 style="color:#ffffff;">Hitaishi Hospitality Services</h3>
+        <p style="color:#d6deea;">
+          Your premier partner for comprehensive hospitality solutions across multiple sectors and locations.
+        </p>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <a href="https://www.facebook.com/login.php/" style="width:36px;height:36px;border-radius:50%;background:#243f73;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="https://x.com/Hitaishi_HUB" style="width:36px;height:36px;border-radius:50%;background:#243f73;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/hitaishihospitalityservices/" style="width:36px;height:36px;border-radius:50%;background:#243f73;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/feed/" style="width:36px;height:36px;border-radius:50%;background:#243f73;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="https://www.youtube.com/@HITAISHIHOSPITALITYSERVICES" style="width:36px;height:36px;border-radius:50%;background:#243f73;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div style="padding:15px;">
+        <h3 style="color:#ffffff;">Our Services</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="plug and playoffice spaces..html" style="color:#d6deea;text-decoration:none;">Plug & Play Office Solutions</a></li>
+          <li><a href="foodcourts.html" style="color:#d6deea;text-decoration:none;">Food Courts & Dining</a></li>
+          <li><a href="hotels.html" style="color:#d6deea;text-decoration:none;">Hotel Management</a></li>
+          <li><a href="services inside.html" style="color:#d6deea;text-decoration:none;">Educational Services</a></li>
+          <li><a href="financialfunding.html" style="color:#d6deea;text-decoration:none;">Financial Funding</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div style="padding:15px;">
+        <h3 style="color:#ffffff;">Quick Links</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="index.html" style="color:#d6deea;text-decoration:none;">Home</a></li>
+          <li><a href="about.html" style="color:#d6deea;text-decoration:none;">About Us</a></li>
+          <li><a href="services.html" style="color:#d6deea;text-decoration:none;">Services</a></li>
+          <li><a href="contact.html" style="color:#d6deea;text-decoration:none;">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div style="padding:15px;">
+        <h3 style="color:#ffffff;">Contact Info</h3>
+        <p style="color:#d6deea;"><i class="fas fa-phone"></i> +91 9908793602</p>
+        <p style="color:#d6deea;"><i class="fas fa-envelope"></i> hitaishihospitalityservices@gmail.com</p>
+        <p style="color:#d6deea;"><i class="fas fa-map-marker-alt"></i> Multiple Locations</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div style="border-top:1px solid #3c5a8c; padding-top:15px; text-align:center;">
+      <p style="color:#c3d0e5;font-size:13px;">
+        © 2026 Hitaishi Hospitality Services. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>

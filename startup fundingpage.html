@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar - Hitaishi Hospitality</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Ensure body doesn't have margin that could affect 100% width */
+        body {
+            margin: 0;
+            padding-top: 140px; /* Increased padding for taller header */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Mobile responsive styles */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 140px; /* Space for both header sections */
+            }
+            
+            .mobile-menu-toggle {
+                display: block !important;
+            }
+            
+            .nav-menu {
+                position: fixed !important;
+                top: 0 !important;
+                left: -100% !important;
+                width: 80% !important;
+                height: 100vh !important;
+                background: #1e3d72 !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                padding: 80px 20px 20px !important;
+                box-shadow: 5px 0 15px rgba(0,0,0,0.3) !important;
+                z-index: 999 !important;
+                overflow-y: auto !important;
+                transition: left 0.3s ease !important;
+                margin: 0 !important;
+            }
+            
+            .nav-menu.active {
+                left: 0 !important;
+            }
+            
+            .nav-menu li {
+                width: 100% !important;
+                margin: 8px 0 !important;
+            }
+            
+            .nav-menu li a {
+                display: block !important;
+                padding: 12px 15px !important;
+                border-radius: 5px !important;
+                font-size: 16px !important;
+                background: rgba(255, 255, 255, 0.1) !important;
+                color: white !important;
+                text-decoration: none !important;
+                position: relative !important;
+            }
+            
+            /* Main menu items */
+            .nav-menu > li > a {
+                font-size: 17px !important;
+                font-weight: 600 !important;
+                margin: 8px 0 !important;
+                border-left: 4px solid transparent !important;
+            }
+            
+            .nav-menu > li > a:hover {
+                border-left: 4px solid #4CAF50 !important;
+                background: rgba(255, 255, 255, 0.15) !important;
+            }
+            
+            /* Dropdown styling for mobile */
+            .nav-menu li ul {
+                position: static !important;
+                width: 100% !important;
+                display: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 5px 0 15px 0 !important;
+                box-shadow: none !important;
+            }
+            
+            .nav-menu li.dropdown-active > ul {
+                display: block !important;
+            }
+            
+            .nav-menu li ul li a {
+                font-size: 14px !important;
+                padding: 10px 25px !important;
+                background: rgba(255, 255, 255, 0.05) !important;
+                margin: 4px 0 !important;
+                border-left: 3px solid #4CAF50 !important;
+            }
+            
+            /* Services dropdown columns for mobile - single column */
+            .nav-menu li ul div {
+                width: 100% !important;
+                display: block !important;
+            }
+            
+            .top-bar-content {
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+            
+            .welcome-text {
+                order: 1 !important;
+                margin-bottom: 8px !important;
+                text-align: center !important;
+                font-size: 14px !important;
+                line-height: 1.3 !important;
+            }
+            
+            .social-links {
+                order: 2 !important;
+                justify-content: center !important;
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+            
+            .nav-container {
+                padding: 0 15px !important;
+                height: 70px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                background: linear-gradient(135deg, #2c5aa0, #1e3d72) !important;
+                position: relative !important;
+            }
+            
+            /* Logo adjustments */
+            .logo .company-name {
+                font-size: 18px !important;
+            }
+            
+            .logo .tagline {
+                font-size: 8px !important;
+            }
+            
+            /* Hamburger menu in second navbar */
+            .mobile-menu-toggle {
+                position: absolute !important;
+                right: 15px !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                z-index: 1000 !important;
+                background: rgba(255, 255, 255, 0.1) !important;
+                padding: 10px !important;
+                border-radius: 5px !important;
+            }
+            
+            /* Mobile menu overlay */
+            .mobile-menu-overlay {
+                display: none !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                background: rgba(0, 0, 0, 0.5) !important;
+                z-index: 998 !important;
+            }
+            
+            .mobile-menu-overlay.active {
+                display: block !important;
+            }
+            
+            /* Hide desktop dropdown hover effects on mobile */
+            .nav-menu li:hover ul,
+            .nav-menu li:focus-within ul {
+                display: none !important;
+            }
+            
+            .dropdown-arrow {
+                float: right !important;
+                transition: transform 0.3s ease !important;
+                margin-left: 10px !important;
+            }
+            
+            .dropdown-active .dropdown-arrow {
+                transform: rotate(180deg) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding-top: 130px;
+            }
+            
+            .nav-menu {
+                width: 85% !important;
+            }
+            
+            .welcome-text {
+                font-size: 12px !important;
+            }
+            
+            .social-links a {
+                font-size: 14px !important;
+            }
+            
+            .logo .company-name {
+                font-size: 16px !important;
+            }
+            
+            .logo .tagline {
+                font-size: 7px !important;
+            }
+            
+            .nav-menu > li > a {
+                font-size: 15px !important;
+                padding: 10px 12px !important;
+            }
+            
+            .nav-menu li ul li a {
+                font-size: 13px !important;
+                padding: 8px 20px !important;
+            }
+        }
+        
+        /* Desktop dropdown styling */
+        .nav-menu li ul {
+            display: none;
+            position: absolute;
+            background: #333;
+            list-style: none;
+            padding: 10px;
+            border-radius: 10px;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+        
+        .nav-menu li:hover > ul {
+            display: block !important;
+        }
+        
+        .nav-menu li ul li {
+            width: 100%;
+            margin: 0;
+        }
+        
+        .nav-menu li ul li a {
+            display: block;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+        
+        .nav-menu li ul li a:hover {
+            background: #4CAF50;
+        }
+        
+        /* Multi-column Services dropdown for desktop */
+        .services-dropdown {
+            width: 360px !important;
+            padding: 15px !important;
+        }
+        
+        .services-columns {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .services-column {
+            flex: 1;
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: all 0.3s ease;
+        }
+        
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    
+    <!-- Navbar Header -->
+    <header class="header" style="background: linear-gradient(135deg, #2c5aa0, #1e3d72); padding: 0; position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);" id="mainHeader">
+        
+        <!-- Top Bar -->
+        <div class="top-bar" style="background: #000; padding: 5px 0; text-align: center;">
+            <div class="top-bar-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 0 20px; max-width: 1400px; margin: 0 auto;">
+                
+                <!-- Welcome Text -->
+                <div class="welcome-text" style="flex: 1; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; color: #fff; font-weight: bold;">
+                    WELCOME TO <span style="color: #4CAF50;">LODGENEST</span> HOSPITALITY SERVICES
+                </div>
+
+                <!-- Social Icons and Profile Button -->
+                <div class="social-links" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+                    <a href="https://www.facebook.com/" aria-label="Facebook" style="color: white;"><i class="fab fa-facebook"></i></a>
+                    <a href="https://x.com/Hitaishi_HUB" aria-label="Twitter" style="color: white;"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/hitaishihospitalityservices/" aria-label="Instagram" style="color: white;"><i class="fab fa-instagram"></i></a>
+                    <a href="https://in.linkedin.com/" aria-label="LinkedIn" style="color: white;"><i class="fab fa-linkedin"></i></a>
+                    <a href="profile.html" aria-label="Profile" style="background-color: #4CAF50; color: white; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; text-decoration: none;">
+                        <i class="fas fa-user-circle" style="margin-right: 5px;"></i> Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav-container" style="max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 70px; position: relative;">
+            <div class="logo" style="display: flex; align-items: center; gap: 8px;">
+                <img src="images/hitaishi logo.jpg" alt="Hitaishi Logo" style="width: 30px; height: auto;">
+                <div>
+                    <div class="company-name" style="color: white; font-size: 20px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Hitaishi</div>
+                    <div class="tagline" style="color: #b8d4f1; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px;">Hospitality Services</div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle (Hamburger in second navbar) -->
+            <div class="mobile-menu-toggle" id="mobileToggle" style="display: none; color: white; font-size: 24px; cursor: pointer; padding: 8px; border-radius: 5px;">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <!-- Desktop Menu -->
+            <ul class="nav-menu" id="navMenu" style="display: flex; list-style: none; gap: 6px; margin: 0; padding: 0;">
+                <li><a href="index.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Home</a></li>
+                <li><a href="about.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">About Us</a></li>
+                
+                <!-- Services with Automatic Dropdown -->
+                <li class="dropdown-item" style="position: relative;">
+                    <a href="services.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">
+                        Services <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 5px;"></i>
+                    </a>
+                    
+                    <ul class="services-dropdown" style="width: 360px; padding: 15px;">
+                        <div class="services-columns">
+                            <!-- LEFT COLUMN -->
+                            <div class="services-column" style="width: 50%;">
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Hostel Management</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Food & Beverage</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Event Management</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Banquets</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Catering Services</a></li>
+                                <li><a href="foodcourts.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Food Courts</a></li>
+                                <li><a href="plug and playoffice spaces..html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Front Office</a></li>
+                                <li><a href="preschool to 10+2.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Preschool & 10+2</a></li>
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+                            <div class="services-column" style="width: 50%;">
+                                <li><a href="trainingprograms.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Training Programs</a></li>
+                                <li><a href="plug and playoffice spaces..html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Plug & Play</a></li>
+                                <li><a href="financialfunding.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Funding Support</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Facility Management</a></li>
+                                <li><a href="hotels.html#spa-wellness" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Spa & Wellness</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">CRM Services</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Travel & Tourism</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Sustainability</a></li>
+                                <li><a href="services inside.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Careers</a></li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+
+                <li><a href="portfolio.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Portfolio</a></li>
+                <li><a href="plug and playoffice spaces..html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Plug & Play Office</a></li>
+                <li><a href="foodcourts.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Food Courts</a></li>
+                <li><a href="hotels.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Hotels</a></li>
+                <li><a href="preschool to 10+2.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Pre-School to 10+2</a></li>
+
+                <!-- Financial Funding with Automatic Dropdown -->
+                <li class="dropdown-item" style="position: relative;">
+                    <a href="financialfunding.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">
+                        Financial Funding <i class="fas fa-chevron-down dropdown-arrow" style="font-size: 10px; margin-left: 5px;"></i>
+                    </a>
+                    
+                    <ul style="width: 260px; padding: 0; border-radius: 10px;">
+                        <li><a href="startup fundingpage.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Startup Funding</a></li>
+                        <li><a href="business expansion loans.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Business Expansion Loans</a></li>
+                        <li><a href="franchise and partnership models.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Franchise & Partnership Models</a></li>
+                        <li><a href="training and skill development grants.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Training & Skill Development Grants</a></li>
+                        <li><a href="sustainability and green hospitality finance.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Sustainability & Green Hospitality</a></li>
+                        <li><a href="plug and play hospitality finance.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Plug & Play Facility Setup Finance</a></li>
+                        <li><a href="venture capital and private equity funding.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Private Equity & Venture Capital</a></li>
+                        <li><a href="operational and working support.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s; border-bottom: 1px solid #444;">Operational & Working Capital Support</a></li>
+                        <li><a href="digital transformation and crm funding.html" style="color: white; text-decoration: none; font-size: 13px; display: block; padding: 10px 15px; transition: background 0.3s;">Digital Transformation & CRM Funding</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="locations.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Locations</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none; padding: 10px 10px; border-radius: 10px; font-weight: 500; white-space: nowrap; font-size: 13px;">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+ 
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            
+            // Show/hide mobile menu toggle based on screen size
+            function checkScreenSize() {
+                if (window.innerWidth <= 768) {
+                    mobileToggle.style.display = 'block';
+                    navMenu.style.display = 'block';
+                    navMenu.style.left = '-100%';
+                } else {
+                    mobileToggle.style.display = 'none';
+                    navMenu.style.display = 'flex';
+                    navMenu.style.left = 'auto';
+                    navMenu.classList.remove('active');
+                    mobileOverlay.classList.remove('active');
+                    
+                    // Reset all dropdowns on desktop
+                    const dropdowns = document.querySelectorAll('.nav-menu li ul');
+                    dropdowns.forEach(dropdown => {
+                        dropdown.style.display = 'none';
+                    });
+                    
+                    const dropdownParents = document.querySelectorAll('.dropdown-item');
+                    dropdownParents.forEach(parent => {
+                        parent.classList.remove('dropdown-active');
+                    });
+                }
+            }
+            
+            // Initial check
+            checkScreenSize();
+            
+            // Toggle mobile menu
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    if (navMenu.classList.contains('active')) {
+                        closeMobileMenu();
+                    } else {
+                        openMobileMenu();
+                    }
+                });
+                
+                // Close menu when clicking on overlay
+                if (mobileOverlay) {
+                    mobileOverlay.addEventListener('click', function() {
+                        closeMobileMenu();
+                    });
+                }
+            }
+            
+            function openMobileMenu() {
+                navMenu.classList.add('active');
+                mobileOverlay.classList.add('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+            
+            function closeMobileMenu() {
+                navMenu.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                
+                // Close all dropdowns
+                const dropdowns = document.querySelectorAll('.nav-menu li ul');
+                dropdowns.forEach(dropdown => {
+                    dropdown.style.display = 'none';
+                });
+                
+                const dropdownParents = document.querySelectorAll('.dropdown-item');
+                dropdownParents.forEach(parent => {
+                    parent.classList.remove('dropdown-active');
+                });
+            }
+            
+            // Handle dropdown clicks on mobile - FIXED VERSION
+            const dropdownParents = document.querySelectorAll('.dropdown-item');
+            dropdownParents.forEach(parent => {
+                const link = parent.querySelector('a');
+                const dropdown = parent.querySelector('ul');
+                const arrow = parent.querySelector('.dropdown-arrow');
+                
+                if (link && dropdown) {
+                    // Prevent default on dropdown parent links
+                    link.addEventListener('click', function(e) {
+                        if (window.innerWidth <= 768) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            
+                            // Close other dropdowns
+                            dropdownParents.forEach(otherParent => {
+                                if (otherParent !== parent) {
+                                    const otherDropdown = otherParent.querySelector('ul');
+                                    if (otherDropdown) {
+                                        otherDropdown.style.display = 'none';
+                                    }
+                                    otherParent.classList.remove('dropdown-active');
+                                    const otherArrow = otherParent.querySelector('.dropdown-arrow');
+                                    if (otherArrow) {
+                                        otherArrow.style.transform = 'rotate(0deg)';
+                                    }
+                                }
+                            });
+                            
+                            // Toggle current dropdown
+                            if (dropdown.style.display === 'block') {
+                                dropdown.style.display = 'none';
+                                parent.classList.remove('dropdown-active');
+                                if (arrow) {
+                                    arrow.style.transform = 'rotate(0deg)';
+                                }
+                            } else {
+                                dropdown.style.display = 'block';
+                                parent.classList.add('dropdown-active');
+                                if (arrow) {
+                                    arrow.style.transform = 'rotate(180deg)';
+                                }
+                            }
+                        }
+                    });
+                    
+                    // FIXED: Close dropdown when clicking on sub-links
+                    const subLinks = dropdown.querySelectorAll('a');
+                    subLinks.forEach(subLink => {
+                        subLink.addEventListener('click', function(e) {
+                            if (window.innerWidth <= 768) {
+                                // Allow the link to navigate normally
+                                // Just close the mobile menu
+                                closeMobileMenu();
+                            }
+                        });
+                    });
+                }
+            });
+            
+            // Close menu when clicking on regular links
+            const regularLinks = document.querySelectorAll('.nav-menu > li:not(.dropdown-item) > a');
+            regularLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        closeMobileMenu();
+                    }
+                });
+            });
+            
+            // FIXED: Close dropdowns when clicking on sub-links
+            const allSubLinks = document.querySelectorAll('.nav-menu li ul li a');
+            allSubLinks.forEach(subLink => {
+                subLink.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        // Close the entire mobile menu when a sub-link is clicked
+                        closeMobileMenu();
+                    }
+                });
+            });
+            
+            // Close menu when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+                    const isClickInsideMenu = navMenu.contains(e.target);
+                    const isClickOnToggle = mobileToggle.contains(e.target);
+                    
+                    if (!isClickInsideMenu && !isClickOnToggle) {
+                        closeMobileMenu();
+                    }
+                }
+            });
+            
+            // Close menu with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', checkScreenSize);
+            
+            // Automatic dropdowns for desktop
+            if (window.innerWidth > 768) {
+                const dropdownParents = document.querySelectorAll('.dropdown-item');
+                dropdownParents.forEach(parent => {
+                    parent.addEventListener('mouseenter', function() {
+                        const dropdown = this.querySelector('ul');
+                        if (dropdown) {
+                            dropdown.style.display = 'block';
+                        }
+                    });
+                    
+                    parent.addEventListener('mouseleave', function() {
+                        const dropdown = this.querySelector('ul');
+                        if (dropdown) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // Initialize the page
+            checkScreenSize();
+        });
+    </script>
+</body>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Startup Funding opportunities with Hitaishi Hospitality Services including seed capital, angel investment, and government schemes. Secure your hospitality venture's future today.">
+  <meta name="keywords" content="Startup Funding, Hospitality Investment, Seed Capital, Angel Investment, Government Grants, Hitaishi Hospitality">
+  <meta name="author" content="Hitaishi Hospitality Services">
+  <title>Startup Funding | Hitaishi Hospitality Services</title>
+</head>
+<body style="margin:0;font-family:Arial,sans-serif;background-color:#f7f7f7;">
+
+  <section style="position:relative;height:90vh;overflow:hidden;">
+    <div style="position:absolute;width:100%;height:100%;">
+      <div style="position:absolute;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;animation:slider 24s infinite;"></div>
+      <div style="position:absolute;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;animation:slider 24s infinite 8s;"></div>
+      <div style="position:absolute;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;animation:slider 24s infinite 16s;"></div>
+    </div>
+    <div style="position:absolute;width:100%;height:100%;background-color:rgba(0,0,0,0.5);"></div>
+    <div style="position:relative;z-index:1;color:white;text-align:center;padding-top:15vh;padding-left:20px;padding-right:20px;">
+      <h1 style="font-size:48px;margin-bottom:20px;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,0.3);">Empower Your Hospitality Dream</h1>
+      <div style="background-color:rgba(255,255,255,0.15);backdrop-filter:blur(5px);max-width:900px;margin:0 auto;padding:30px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);">
+        <p style="font-size:18px;line-height:1.8;margin-bottom:25px;text-align:left;">Discover comprehensive financial solutions specifically designed for the hospitality industry. Our strategic funding programs provide the capital and support needed to launch, acquire, or expand your hospitality business - whether you're establishing a boutique hotel, opening a restaurant franchise, developing a wellness retreat, or managing a resort property. With over 15 years of experience in hospitality financing, we understand what it takes to succeed in this dynamic industry. Our team of specialists will guide you through every step - from initial business planning and feasibility studies to equipment financing, working capital solutions, and expansion funding.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:80px 20px;background-color:#fff;overflow:hidden;">
+    <div style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;">
+      <div style="flex:1;min-width:300px;padding:20px;">
+        <h2 style="font-size:36px;margin-bottom:20px;opacity:0;animation:fadeInRight 0.8s ease-out 0.2s forwards;">Why Choose Us for Startup Funding?</h2>
+        <p style="font-size:16px;color:#444;line-height:1.6;margin-bottom:30px;opacity:0;animation:fadeInRight 0.8s ease-out 0.4s forwards;">Hitaishi Hospitality Services brings strategic investors, robust advisory, and government resources together to help you launch and grow your venture.</p>
+        <div style="margin-bottom:20px;opacity:0;animation:cardEntry1 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s forwards;">
+          <div style="padding:15px 20px;background-color:#f0f4f8;border-left:5px solid #1a73e8;transform-origin:left center;">
+            <h3 style="margin:0;font-size:18px;color:#1a73e8;">Trusted Network</h3>
+            <p style="margin:5px 0 0;font-size:14px;color:#333;">A strong web of financial and institutional partners ensures fast access to funding.</p>
+          </div>
+        </div>
+        <div style="margin-bottom:20px;opacity:0;animation:cardEntry2 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s forwards;">
+          <div style="padding:15px 20px;background-color:#f0f4f8;border-left:5px solid #1a73e8;transform-origin:left center;">
+            <h3 style="margin:0;font-size:18px;color:#1a73e8;">Dedicated Mentors</h3>
+            <p style="margin:5px 0 0;font-size:14px;color:#333;">Guidance from hospitality professionals with decades of experience.</p>
+          </div>
+        </div>
+        <div style="opacity:0;animation:cardEntry3 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.0s forwards;">
+          <div style="padding:15px 20px;background-color:#f0f4f8;border-left:5px solid #1a73e8;transform-origin:left center;">
+            <h3 style="margin:0;font-size:18px;color:#1a73e8;">End-to-End Support</h3>
+            <p style="margin:5px 0 0;font-size:14px;color:#333;">From paperwork to pitch decks, we assist throughout your funding journey.</p>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:300px;padding:20px;opacity:0;animation:fadeInLeft 0.8s ease-out 0.3s forwards;">
+        <img src="images/strtup_sucess_financial_funding.png" alt="Startup Success" style="width:100%;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.1);transform-origin:center;animation:pulse 4s ease-in-out infinite 1.5s;">
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:80px 20px;background:linear-gradient(135deg, #e0f2ff 0%, #ffffff 100%);overflow:hidden;">
+    <div style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:40px;animation:fadeInUp 1.2s ease forwards;opacity:0;">
+      <div style="flex:1;min-width:320px;padding:20px;">
+        <h2 style="font-size:40px;font-weight:700;margin-bottom:20px;color:#0366d6;">Our Commitment to Your Growth</h2>
+        <p style="font-size:18px;color:#444;line-height:1.7;margin-bottom:40px;">We don't just provide funding — we become your strategic partner, offering insights, mentorship, and resources that foster sustainable growth in your hospitality venture.</p>
+        <a href="#contact" style="display:inline-block;background:#0366d6;color:#fff;font-weight:700;padding:14px 32px;border-radius:8px;text-decoration:none;box-shadow:0 8px 15px rgba(3,102,214,0.3);transition:all 0.3s ease;">Speak with Our Experts</a>
+      </div>
+      <div style="flex:1;min-width:320px;display:grid;grid-template-columns:1fr 1fr;gap:30px;">
+        <div style="background:#fff;padding:25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.07);transition:transform 0.3s ease, box-shadow 0.3s ease;cursor:pointer;" onmouseenter="this.style.transform='translateY(-10px)';this.style.boxShadow='0 15px 30px rgba(3,102,214,0.2)';" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.07)';">
+          <div style="font-size:40px;color:#0366d6;margin-bottom:15px;">🚀</div>
+          <h3 style="font-weight:700;font-size:22px;margin-bottom:10px;color:#0366d6;">Growth-Driven Strategies</h3>
+          <p style="color:#555;font-size:15px;line-height:1.5;">Tailored plans to scale your operations sustainably with data-backed insights and industry expertise.</p>
+        </div>
+        <div style="background:#fff;padding:25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.07);transition:transform 0.3s ease, box-shadow 0.3s ease;cursor:pointer;" onmouseenter="this.style.transform='translateY(-10px)';this.style.boxShadow='0 15px 30px rgba(3,102,214,0.2)';" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.07)';">
+          <div style="font-size:40px;color:#0366d6;margin-bottom:15px;">🤝</div>
+          <h3 style="font-weight:700;font-size:22px;margin-bottom:10px;color:#0366d6;">Personalized Mentorship</h3>
+          <p style="color:#555;font-size:15px;line-height:1.5;">One-on-one sessions with hospitality veterans to navigate challenges and seize opportunities.</p>
+        </div>
+        <div style="background:#fff;padding:25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.07);transition:transform 0.3s ease, box-shadow 0.3s ease;cursor:pointer;" onmouseenter="this.style.transform='translateY(-10px)';this.style.boxShadow='0 15px 30px rgba(3,102,214,0.2)';" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.07)';">
+          <div style="font-size:40px;color:#0366d6;margin-bottom:15px;">📈</div>
+          <h3 style="font-weight:700;font-size:22px;margin-bottom:10px;color:#0366d6;">Performance Analytics</h3>
+          <p style="color:#555;font-size:15px;line-height:1.5;">Leverage custom dashboards to monitor KPIs and optimize your funding impact.</p>
+        </div>
+        <div style="background:#fff;padding:25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.07);transition:transform 0.3s ease, box-shadow 0.3s ease;cursor:pointer;" onmouseenter="this.style.transform='translateY(-10px)';this.style.boxShadow='0 15px 30px rgba(3,102,214,0.2)';" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.07)';">
+          <div style="font-size:40px;color:#0366d6;margin-bottom:15px;">🌱</div>
+          <h3 style="font-weight:700;font-size:22px;margin-bottom:10px;color:#0366d6;">Sustainable Practices</h3>
+          <p style="color:#555;font-size:15px;line-height:1.5;">Incorporate eco-friendly solutions and social responsibility into your growth model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:80px 20px;background:#fff;overflow:hidden;">
+    <div style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:40px;align-items:center;animation:fadeInUp 1.2s ease forwards;opacity:0;">
+      <div style="flex:1;min-width:320px;padding:20px;">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Partnership" style="width:100%;border-radius:20px;box-shadow:0 12px 30px rgba(3,102,214,0.3);transition:transform 0.3s ease;cursor:pointer;" onmouseenter="this.style.transform='scale(1.05)';" onmouseleave="this.style.transform='scale(1)';">
+      </div>
+      <div style="flex:1;min-width:320px;padding:20px;">
+        <h2 style="font-size:40px;font-weight:700;margin-bottom:20px;color:#0366d6;">Partner With Us</h2>
+        <p style="font-size:18px;color:#444;line-height:1.7;margin-bottom:30px;">Join a thriving network of hospitality innovators and investors. Together, we can transform ideas into impactful realities through shared vision and resources.</p>
+        <ul style="list-style:none;padding-left:0;font-size:16px;color:#555;margin-bottom:40px;">
+          <li style="margin-bottom:15px;display:flex;align-items:center;"><span style="font-size:24px;color:#0366d6;margin-right:15px;">🤝</span> <strong>Collaborative Growth:</strong> Synergize with industry leaders to maximize opportunities.</li>
+          <li style="margin-bottom:15px;display:flex;align-items:center;"><span style="font-size:24px;color:#0366d6;margin-right:15px;">📊</span> <strong>Exclusive Resources:</strong> Access premium market data, funding channels, and mentorship.</li>
+          <li style="margin-bottom:15px;display:flex;align-items:center;"><span style="font-size:24px;color:#0366d6;margin-right:15px;">🌐</span> <strong>Global Reach:</strong> Expand your network and impact across international markets.</li>
+        </ul>
+        <a href="#contact" style="display:inline-block;background:#0366d6;color:#fff;font-weight:700;padding:14px 32px;border-radius:8px;text-decoration:none;box-shadow:0 8px 15px rgba(3,102,214,0.3);transition:all 0.3s ease;">Become a Partner</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background-color:#f9f9f9;padding:60px 20px;text-align:center;">
+    <h2 style="font-size:32px;color:#222;margin-bottom:40px;">Our Funding Solutions</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;background-color:#f0f4f8;padding:40px;border-radius:10px;">
+      <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);transition:transform 0.3s ease, box-shadow 0.3s ease;" onmouseenter="this.style.transform='translateY(-8px) scale(1.02)';this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)';" onmouseleave="this.style.transform='translateY(0) scale(1)';this.style.boxShadow='0 2px 6px rgba(0,0,0,0.1)';">
+        <h4 style="font-size:20px;color:#1a73e8;">Seed Capital for Startups</h4>
+        <p style="font-size:14px;color:#333;">Tailored capital to help kickstart your first phase of operation with expert guidance.</p>
+        <a href="https://example.com/seed-capital" style="color:#1a73e8;font-weight:bold;text-decoration:none;">Read More</a>
+      </div>
+      <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);transition:transform 0.3s ease, box-shadow 0.3s ease;" onmouseenter="this.style.transform='translateY(-8px) scale(1.02)';this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)';" onmouseleave="this.style.transform='translateY(0) scale(1)';this.style.boxShadow='0 2px 6px rgba(0,0,0,0.1)';">
+        <h4 style="font-size:20px;color:#1a73e8;">Angel Investment Network</h4>
+        <p style="font-size:14px;color:#333;">Get introduced to strategic angel investors focused on hospitality and tourism sectors.</p>
+        <a href="https://example.com/angel-network" style="color:#1a73e8;font-weight:bold;text-decoration:none;">Read More</a>
+      </div>
+      <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);transition:transform 0.3s ease, box-shadow 0.3s ease;" onmouseenter="this.style.transform='translateY(-8px) scale(1.02)';this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)';" onmouseleave="this.style.transform='translateY(0) scale(1)';this.style.boxShadow='0 2px 6px rgba(0,0,0,0.1)';">
+        <h4 style="font-size:20px;color:#1a73e8;">Government Schemes Assistance</h4>
+        <p style="font-size:14px;color:#333;">Stay updated on MSME, startup India, and tourism-focused grant initiatives.</p>
+        <a href="https://example.com/government-schemes" style="color:#1a73e8;font-weight:bold;text-decoration:none;">Read More</a>
+      </div>
+      <div style="grid-column:1/-1;text-align:center;margin-top:20px;">
+        <a href="https://example.com/all-services" style="display:inline-block;background:#1a73e8;color:white;padding:12px 30px;border-radius:25px;font-size:16px;font-weight:600;text-decoration:none;">View More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="consultation" style="padding:3rem 0;background:#0f4c81;color:white;text-align:center;">
+    <div style="max-width:800px;margin:0 auto;padding:0 20px;">
+      <h2 style="font-size:1.8rem;margin-bottom:1rem;">Ready to Discuss Your Funding Needs?</h2>
+      <p style="font-size:1rem;line-height:1.5;margin-bottom:1.5rem;max-width:600px;margin-left:auto;margin-right:auto;">Our hospitality funding experts are ready to help you find the perfect financial solution for your business.</p>
+      <a href="/get-funding-consultation" style="display:inline-block;background:white;color:#0f4c81;padding:12px 30px;border-radius:50px;text-decoration:none;font-weight:600;font-size:1rem;transition:all 0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.1);">Get Funding Consultation</a>
+    </div>
+  </section>
+
+  <style>
+    @keyframes slider{0%{opacity:0;transform:scale(1.05);}8%{opacity:1;transform:scale(1);}33%{opacity:1;transform:scale(1);}41%{opacity:0;transform:scale(1.05);}100%{opacity:0;transform:scale(1.05);}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeInRight{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes fadeInLeft{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes cardEntry1{0%{opacity:0;transform:translateX(-100px) rotateY(90deg) scale(0.8);}60%{transform:translateX(20px) rotateY(-15deg) scale(1.05);}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1);}}
+    @keyframes cardEntry2{0%{opacity:0;transform:translateX(-120px) rotateY(90deg) rotateZ(-5deg) scale(0.8);}60%{transform:translateX(20px) rotateY(-10deg) rotateZ(2deg) scale(1.05);}100%{opacity:1;transform:translateX(0) rotateY(0) rotateZ(0) scale(1);}}
+    @keyframes cardEntry3{0%{opacity:0;transform:translateX(-140px) rotateY(90deg) rotateZ(5deg) scale(0.8);}60%{transform:translateX(20px) rotateY(-5deg) rotateZ(-2deg) scale(1.05);}100%{opacity:1;transform:translateX(0) rotateY(0) rotateZ(0) scale(1);}}
+    @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.02);}100%{transform:scale(1);}}
+    @media (max-width:768px){
+      header{padding:15px 20px;}
+      section{height:auto;padding:40px 15px;}
+      h1{font-size:32px;}
+      .hero-content{padding-top:10vh;}
+      .why-choose-us-text,.why-choose-us-image{flex:100%;min-width:100%;}
+      .commitment-text,.commitment-cards{flex:100%;min-width:100%;}
+      .partner-image,.partner-text{flex:100%;min-width:100%;}
+      .services-grid{grid-template-columns:1fr;gap:20px;padding:20px;}
+      .consultation-content{padding:0 15px;}
+    }
+    @media (max-width:480px){
+      h1{font-size:28px;}
+      h2{font-size:24px;}
+      .hero-content{padding-top:8vh;}
+      .hero-description{font-size:16px;padding:20px;}
+      .card{font-size:14px;}
+      .service-card{padding:15px;}
+      .consultation-button{padding:10px 20px;font-size:14px;}
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{const sections=document.querySelectorAll('section');const observerOptions={threshold:0.1};const observer=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.animationPlayState='running';entry.target.style.opacity='1';observer.unobserve(entry.target);}});},observerOptions);sections.forEach(section=>{section.style.animationPlayState='paused';observer.observe(section);});});
+  </script>
+</body>
+</html>
